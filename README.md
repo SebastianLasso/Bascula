@@ -1,85 +1,40 @@
-# Sistema de Báscula Web - Pescadería
+# Báscula para pescadería
 
-Una aplicación web moderna para gestionar pesos y precios de productos en una pescadería.
+Aplicación web para registrar ventas por peso en una pescadería. Lee una báscula conectada por puerto serial, muestra el peso en el navegador y multiplica ese peso por el precio por kilo del producto. El historial queda guardado en SQLite para consultarlo desde la misma interfaz.
 
-## Características
+## Captura
 
-✅ Lectura en tiempo real de báscula (puerto COM4)
-✅ Gestión de productos con precios por kg
-✅ Registro automático de pesajes
-✅ Historial completo de transacciones
-✅ Interfaz responsiva (HTML5, CSS3, JavaScript)
-✅ Base de datos SQLite
-✅ API REST con Flask
-✅ Cálculo automático de precios
+![Panel de Báscula con productos de ejemplo](docs/interfaz.png)
 
-## Requisitos
+Captura de la aplicación ejecutada localmente con un catálogo de ejemplo, sin una báscula física.
 
-- Python 3.7+
-- Báscula conectada al puerto COM4 (9600 baud)
+## Cómo funciona
 
-## Instalación
+1. Registra un producto y su precio por kilogramo.
+2. Selecciona el producto y coloca la mercancía sobre la báscula.
+3. Revisa el peso y el total calculado antes de guardar el pesaje.
+4. Consulta el historial desde la interfaz.
 
-1. Instalar dependencias:
-```bash
-pip install -r requirements.txt
-```
+El navegador solicita el último peso al servidor cada 500 ms. Se puede abrir la aplicación sin la báscula para revisar la interfaz y el catálogo. La lectura real requiere un dispositivo conectado.
 
-2. Ejecutar la aplicación:
-```bash
+## Instalación en Windows
+
+Usa Python 3.8 o posterior. Desde PowerShell, ejecuta:
+
+```powershell
+git clone https://github.com/SebastianLasso/Bascula.git
+cd Bascula
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 cd app
-python app.py
+..\.venv\Scripts\python.exe app.py
 ```
 
-3. Abrir en navegador:
-```
-http://localhost:5000
-```
+Abre [http://localhost:5000](http://localhost:5000). La configuración serial está en [app/config.json](app/config.json). Por defecto usa `COM4` a `9600` baudios. Si Windows asignó otro puerto a tu báscula, cambia `puerto_bascula` antes de iniciar el servidor. Ejecuta el servidor desde `app` para que encuentre `config.json` y `bascula.db`.
 
-## Estructura del Proyecto
+## Tecnologías
 
-```
-bascula/
-├── app/
-│   ├── app.py                 # Backend Flask
-│   ├── templates/
-│   │   └── index.html         # Interfaz principal
-│   └── static/
-│       ├── css/
-│       │   └── style.css      # Estilos
-│       └── js/
-│           └── script.js      # Lógica del frontend
-├── bascula.db                 # Base de datos SQLite
-├── bascula.py                 # Versión anterior (Tkinter)
-└── requirements.txt           # Dependencias
-```
-
-## API Endpoints
-
-### Peso
-- `GET /api/peso` - Obtener peso actual
-
-### Productos
-- `GET /api/productos` - Listar todos
-- `POST /api/productos` - Crear nuevo
-- `DELETE /api/productos/<id>` - Eliminar
-
-### Registros
-- `GET /api/registros` - Listar historial
-- `POST /api/registros` - Registrar pesaje
-- `DELETE /api/registros/<id>` - Eliminar registro
-
-## Uso
-
-1. Agregar productos con sus precios por kg
-2. Seleccionar producto y pesar en la báscula
-3. El sistema calcula automáticamente el precio total
-4. Ver historial de todas las transacciones
-5. Eliminar registros si es necesario
-
-## Notas
-
-- La báscula debe estar conectada antes de iniciar la aplicación
-- Los datos se guardan automáticamente en SQLite
-- La interfaz se actualiza en tiempo real cada 500ms
-- Compatible con celulares y tablets
+- **Python y Flask** para el servidor y la API.
+- **pySerial** para leer la báscula.
+- **SQLite** para productos e historial de pesajes.
+- **HTML, CSS y JavaScript** para la interfaz.
